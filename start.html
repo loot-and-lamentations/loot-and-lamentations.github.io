@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Loot &amp; Lamentations | Getting started</title>
+<meta name="description" content="A turn-based fantasy roguelike for Windows. Beta.">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:title" content="Loot &amp; Lamentations">
+<meta property="og:description" content="Come for the treasure. Return for your belongings.">
+<meta property="og:image" content="https://loot-and-lamentations.github.io/assets/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/alegreya.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="lintel"><a class="home" href="index.html"><img src="assets/img/logo-560.webp" width="560" height="221" alt="Loot &amp; Lamentations: to the entrance"></a><nav aria-label="Pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav></header>
+<main id="main">
+<h1>Getting started</h1>
+<p class="lead">Five steps, most of them downwards.</p>
+<ol class="steps">
+	<li><h2>Download</h2><p><a class="plain-button" href="https://github.com/loot-and-lamentations/loot-and-lamentations.github.io/releases/download/beta-0.2/Loot-and-Lamentations-Beta-0.2-Windows-x64.zip" download>Beta 0.2 for Windows, 160 MB</a></p><p>You get one ZIP file. It needs about 229 MB once it is unpacked.</p></li>
+	<li><h2>Unpack it</h2><p>Right-click the ZIP file and choose <strong>Extract All</strong>. Put the folder wherever you like. Please do not play from inside the ZIP.</p></li>
+	<li><h2>Start it</h2><p>Open the new folder, <span class="file">Loot and Lamentations Beta 0.2</span>, and double-click <span class="file">Loot and Lamentations.exe</span>. The first start may take a little longer.</p></li>
+	<li><h2>Hear Windows out</h2><p>Windows may show a blue notice: <strong>Windows protected your PC</strong>. It appears because the program is not signed. A signature costs money every year, and this game earns none.</p><p>The notice is a fair question, so answer it properly. Did you download the file from this page? Then check its fingerprint, as described below. If both are right, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p><p>You never have to switch off SmartScreen, your antivirus or anything else. If your antivirus objects to the file, do not argue with it. Leave the game alone, and tell whoever sent you here.</p><p>On some computers with Windows 11, <strong>Smart App Control</strong> turns away every program it does not know, and offers no “Run anyway”. It is only doing its job. Leave it as it is, and tell whoever sent you here.</p></li>
+	<li><h2>Choose a hero</h2><p>Choose <strong>Begin</strong>, then <strong>A new hero</strong>. Give them a name you will not mind losing. Next time, the title offers whoever you played last.</p></li>
+</ol>
+
+<h2 id="fingerprint">The fingerprint</h2>
+<p>Every release has a fingerprint, called SHA-256. If yours is the same, the file is exactly the one we made. Open the folder with the ZIP file, right-click an empty place, choose <strong>Open in Terminal</strong>, and type:</p>
+<pre><code>Get-FileHash "Loot-and-Lamentations-Beta-0.2-Windows-x64.zip"</code></pre>
+<p>It should say, in large or small letters:</p>
+<pre class="hash"><code>c2a4ffabc02b586eb1ef1a647a29851a4c2b164bce78967e3943af73b07410a9</code></pre>
+
+<h2>What you need</h2>
+<ul>
+	<li>Windows 10 or 11, 64-bit.</li>
+	<li>Graphics that support Vulkan or Direct3D 12. Most computers from the last eight years or so do.</li>
+	<li>About 229 MB of disk space.</li>
+	<li>No internet, once you have the file. No account, ever.</li>
+</ul>
+<p>It has been tried on very few computers so far. If it runs slowly, press Escape in the game, choose <strong>Settings</strong>, and set <strong>Shadows</strong> to simple.</p>
+
+<h2>Where your heroes live</h2>
+<p>The game saves after every turn. To stop, just leave. Your heroes and settings are kept apart from the program, in your own Windows folder. Type this into the address bar of the File Explorer to see it:</p>
+<pre><code>%APPDATA%\Roguelike Family Beta</code></pre>
+<ul>
+	<li><strong>To keep a copy,</strong> copy that folder.</li>
+	<li><strong>To move to a newer version,</strong> delete the old game folder and unpack the new one. Your heroes stay where they are.</li>
+	<li><strong>To be rid of it all,</strong> delete the game folder and that folder. Nothing else is left behind.</li>
+</ul>
+
+</main>
+<footer>
+	<nav aria-label="All pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav>
+	<p>This site sets no cookies, counts nobody and asks for nothing. GitHub, which delivers it, keeps visitors’ network addresses for security.</p>
+	<p>Loot &amp; Lamentations is made for the love of it. AI helped to write the program, to make the artwork and to put the sounds together (Claude and ChatGPT), under human creative direction. The opinions are the human’s own. The pictures of the game are the game. <a href="licenses.html">Licenses</a></p>
+	<p>© 2026 Chris Lozon. <a href="licenses.html">Licenses and credits</a>.</p>
+</footer>
+</body>
+</html>
