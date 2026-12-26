@@ -58,6 +58,13 @@ a:hover { color: var(--gold-bright); text-decoration-thickness: 2px; }
 .f6 { left: 20%; top: 83%; --wide: 17%; --pace: 3.4s; }
 @keyframes breathe { 0% { opacity: .16; } 35% { opacity: .42; } 55% { opacity: .27; } 80% { opacity: .56; } 100% { opacity: .34; } }
 
+.stage { display: inline-block; margin: 0 0 .9rem; padding: .3rem 1.2rem .35rem; color: var(--gold-bright); background: var(--crimson); box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--bronze); }
+.stage strong { font: 700 1.12rem/1.3 var(--titles); letter-spacing: .06em; }
+.stage span { display: inline-block; margin-left: .5rem; font-style: italic; }
+.ways strong { font: 600 1.2rem/1.3 var(--titles); color: var(--gold); }
+.ways span a { font: inherit; text-decoration: underline; }
+.build-name { margin: 1.6rem auto 0; text-align: center; }
+
 /* --- Passages: no boxes, only stone and gold ------------------------------------------ */
 h1, h2 { font-family: var(--titles); font-weight: 600; line-height: 1.2; color: var(--gold); text-wrap: balance; text-shadow: 0 2px 0 #000; }
 .passage { max-width: 74rem; margin: 0 auto; padding: 4.5rem 1.5rem 1.5rem; }
