@@ -98,6 +98,15 @@ h1, h2 { font-family: var(--titles); font-weight: 600; line-height: 1.2; color: 
 .ways a:hover { text-decoration: underline; }
 .ways span { color: var(--faded); }
 
+/* Two doors, side by side. Which is which is written on them. */
+.doors { display: grid; grid-template-columns: 1fr 1px 1fr; column-gap: 3rem; max-width: 64rem; margin: 1.6rem auto 0; }
+.doors::before { content: ""; grid-column: 2; grid-row: 1; background: linear-gradient(transparent, var(--bronze) 20%, var(--gold) 50%, var(--bronze) 80%, transparent); }
+.door { grid-row: 1; text-align: center; }
+.door:first-of-type { grid-column: 1; }
+.door:last-of-type { grid-column: 3; }
+.door h3 { margin: 0 0 .7rem; font: 600 1.6rem/1.25 var(--titles); color: var(--gold-bright); }
+.door a { font: 600 1.15rem/1.3 var(--titles); }
+
 /* --- Inner pages ------------------------------------------------------------------------- */
 .lintel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 2rem; max-width: 74rem; margin: 0 auto; padding: 1.1rem 1.5rem .9rem; }
 .lintel .home { flex: none; width: 15rem; }
@@ -112,6 +121,9 @@ nav a[aria-current] { color: var(--gold); border-bottom: 2px solid var(--gold); 
 .inner h2 { margin-top: 2.6rem; margin-bottom: .5rem; font-size: 1.5rem; }
 .inner .lead { margin-bottom: 2rem; font-style: italic; }
 .inner li { margin-bottom: .45rem; }
+.inner h3 { margin-top: 1.9rem; margin-bottom: .4rem; font: 700 1.28rem/1.3 var(--words); color: var(--gold-bright); }
+.inner main > .plate { max-width: 62rem; margin: 1.6rem auto 1.8rem; }
+.steps h3 { margin: 0 0 .3rem; font: 600 1.4rem/1.2 var(--titles); color: var(--gold); }
 .steps { list-style: none; padding: 0; counter-reset: step; }
 .steps > li { position: relative; margin: 0 0 1.9rem; padding-left: 3.6rem; counter-increment: step; }
 .steps > li::before { content: counter(step); position: absolute; left: 0; top: -.32rem; font: 600 2.5rem/1 var(--titles); color: var(--gold); }
@@ -127,6 +139,7 @@ dt { font-weight: 700; color: var(--gold-bright); }
 dd { margin: 0; }
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-family: var(--titles); font-weight: 600; font-size: 1rem; color: var(--gold); }
+td { overflow-wrap: anywhere; }
 td, th { padding: .5rem 1rem .5rem 0; vertical-align: top; border-bottom: 1px solid #3c3021; }
 .release { padding-top: .5rem; }
 .release + .release { margin-top: 4rem; border-top: 1px solid var(--bronze); }
@@ -140,6 +153,8 @@ footer p { max-width: 52rem; margin-bottom: .6rem; }
 @media (max-width: 1250px) { .threshold { margin-top: -7.5rem; } }
 @media (max-width: 1000px) { .threshold { margin-top: -3.4rem; left: 0; } }
 @media (max-width: 760px) {
+	.doors { grid-template-columns: 1fr; row-gap: 2.2rem; } .doors::before { display: none; }
+	.door, .door:first-of-type, .door:last-of-type { grid-column: 1; grid-row: auto; }
 	body { font-size: 1.16rem; }
 	.scene-wide, .flames { display: none; }
 	.scene-narrow { display: block; padding-top: 1.1rem; background: radial-gradient(ellipse at 50% 20%, #2a1a10, #050507 70%); }
@@ -164,6 +179,8 @@ footer p { max-width: 52rem; margin-bottom: .6rem; }
 	.steps > li::before { font-size: 2rem; }
 	dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .7rem; }
 	nav a { padding: .55rem 0; }
+	table { font-size: .98rem; } td, th { padding-right: .6rem; }
+	td:last-child, th:last-child { padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }

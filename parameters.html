@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Loot &amp; Lamentations | Everything you can change</title>
+<meta name="description" content="A turn-based fantasy roguelike for Windows. Early alpha, actively in development.">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:title" content="Loot &amp; Lamentations">
+<meta property="og:description" content="Come for the treasure. Return for your belongings.">
+<meta property="og:image" content="https://loot-and-lamentations.github.io/assets/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/alegreya.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="lintel"><a class="home" href="index.html"><img src="assets/img/logo-560.webp" width="560" height="221" alt="Loot &amp; Lamentations: to the entrance"></a><nav aria-label="Pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="workbench.html">The Workbench</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav></header>
+<main id="main">
+<h1>Everything you can change</h1>
+<p class="lead">2,377 things, in 284 kinds. Nobody expects you to read this. It is here for when you wonder.</p>
+<p>If you are new to the Workbench, <a href="workbench.html">begin there</a>. In the Workbench itself, <kbd>Ctrl</kbd> with <kbd>F</kbd> finds any of these by a word.</p>
+<h2>How to read it</h2>
+<dl>
+	<dt>At once</dt><dd>Counts from the next turn, in the world that is running.</dd>
+	<dt>Next decision</dt><dd>Counts when each creature next makes up its mind, in the world that is running.</dd>
+	<dt>New inhabitants</dt><dd>Counts for whoever comes into being from now on. Those who live already stay as they are, so generate again to see all of it.</dd>
+	<dt>New floors</dt><dd>Counts for floors that nobody has visited yet. Generate again to see it on this one.</dd>
+	<dt>New adventure</dt><dd>Counts from the beginning of an adventure. Generate again.</dd>
+	<dt>Individuals</dt><dd>Only does something if you choose “Individuals” under Inhabitants. They are experimental, and only in the Workbench.</dd>
+	<dt>Beta 0.3</dt><dd>Only does something with the minds of the game itself.</dd>
+</dl>
+<p>What the game has at first stands in the Workbench, beside each of them.</p>
+<h2 id="world">World</h2>
+<p>The ground, its light, and what lies about.</p>
+<h3>Layout of floors</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Width of a floor</strong><br>How wide the whole map is. The rooms are placed inside it.</td><td>24 to 160 (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Height of a floor</strong><br>How high the whole map is.</td><td>20 to 120 (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Most rooms</strong><br>No more than this many. A small map may not have space for them all.</td><td>1 to 60 (rooms)</td><td>New floors</td></tr>
+<tr><td><strong>Attempts to place rooms</strong><br>How often a place for another room is tried. More fill the map closer to its most.</td><td>1 to 2000 (tries)</td><td>New floors</td></tr>
+<tr><td><strong>Chance of a great hall</strong><br>How often a floor has one large hall.</td><td>0 to 100 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Width of the hall</strong><br>Narrowest and widest.</td><td>4 to 80, lowest and highest (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Height of the hall</strong><br>Lowest and highest.</td><td>4 to 60, lowest and highest (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Width of rooms</strong><br>Narrowest and widest. Together with the height it decides how much open ground there is.</td><td>3 to 60, lowest and highest (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Height of rooms</strong><br>Lowest and highest.</td><td>3 to 60, lowest and highest (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Rock between rooms</strong><br>The least distance between two rooms. Territories lie farther apart.</td><td>1 to 20 (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Additional corridors</strong><br>Every room is joined to the next. These are the ways round. None of them means chokepoints everywhere, many mean few.</td><td>0 to 60 (corridors)</td><td>New floors</td></tr>
+<tr><td><strong>Doors where one would fit</strong><br>How many narrow openings have a door.</td><td>0 to 100 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Doors that are closed</strong><br>Closed doors stop sight, and whoever cannot open them.</td><td>0 to 100 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Rooms with pillars</strong><br>Pillars give cover, and places to break a line of sight.</td><td>0 to 100 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Darkness begins at</strong><br>For each room a number from 0 to 99 is drawn, and depth is added. From this on the room is dark.</td><td>0 to 200 (of 100)</td><td>New floors</td></tr>
+<tr><td><strong>Half darkness begins at</strong><br>From this on, up to the number above, only one side is lit.</td><td>0 to 200 (of 100)</td><td>New floors</td></tr>
+<tr><td><strong>Darker with each floor</strong><br>Added for each floor, up to 30.</td><td>0 to 60 (of 100)</td><td>New floors</td></tr>
+<tr><td><strong>Barrels, urns and rubble in a room</strong><br>They break sight and movement.</td><td>0 to 30, lowest and highest (tries)</td><td>New floors</td></tr>
+<tr><td><strong>Old bones</strong><br>For each room, and 5 more for each floor. Only for the eye.</td><td>0 to 100 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Banners</strong><br>For each room. Only for the eye.</td><td>0 to 100 (%)</td><td>New floors</td></tr>
+</tbody>
+</table>
+<h3>Depth of the dungeon</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Floors of a dungeon</strong><br>The last one holds the last adversary and its hoard.</td><td>1 to 10 (floors)</td><td>New adventure</td></tr>
+</tbody>
+</table>
+<h3>Light</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Sight without a flame</strong><br>How far a hero sees whose torch is out.</td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Light of a carried torch</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Light of a dropped torch</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>A dropped torch burns for</strong></td><td>1 to 5000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>A hero in the dark is noticed within</strong><br>By those who need light to see.</td><td>0 to 40 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Bold from a courage of</strong><br>A bold and clever creature may put its torch out to hide.</td><td>0 to 200 (courage)</td><td>Next decision</td></tr>
+<tr><td><strong>Skittish below a courage of</strong><br>A skittish one drops its torch and stays near its light.</td><td>0 to 200 (courage)</td><td>Next decision</td></tr>
+<tr><td><strong>Lies in wait for</strong><br>How long bold ones wait in the dark for a friend to quench the hero’s light.</td><td>0 to 200 (turns)</td><td>Next decision</td></tr>
+</tbody>
+</table>
+<h3>Treasure</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Chests on floor 1, 2, 3…</strong></td><td>0 to 40 (chests)</td><td>New floors</td></tr>
+<tr><td><strong>Barrels that hold something</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Of those, only coins</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Coins in a barrel</strong></td><td>0 to 1000, lowest and highest (gold)</td><td>At once</td></tr>
+<tr><td><strong>Each one: special properties</strong><br>How many an object of this grade has.</td><td>0 to 8 (properties)</td><td>New floors</td></tr>
+<tr><td><strong>Each one: price</strong></td><td>1 to 10000 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Each one: how often, step 1, 2, 3…</strong><br>Steps 1 to 5 go from ordinary finds near the surface to the best hoards far below.</td><td>0 to 1000 (parts)</td><td>New floors</td></tr>
+</tbody>
+</table>
+<h2 id="population">Population</h2>
+<p>Who lives there, how many, in what company, and how they feel about each other.</p>
+<h3>How many</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Groups on every floor</strong><br>Multiplies the number of groups of each floor.</td><td>1 to 1000 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Groups on floor 1, 2, 3…</strong><br>How many groups are placed there, before the percentages.</td><td>0 to 120 (groups)</td><td>New floors</td></tr>
+<tr><td><strong>Groups on floor 1, 2, 3…, in addition</strong><br>A percentage for this floor alone.</td><td>1 to 1000 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Size of every group</strong><br>Multiplies how many come together, rounded, and never less than one.</td><td>1 to 1000 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Groups that help each other</strong><br>How often groups turn up whose members complement each other, such as a shaman with raiders.</td><td>0 to 2000 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Distance between groups</strong><br>No group is placed nearer to anybody than this. Groups for which there is no room are left out.</td><td>0 to 80 (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Distance from stairs</strong><br>How much room whoever arrives has.</td><td>0 to 80 (squares)</td><td>New floors</td></tr>
+<tr><td><strong>Stronger than usual</strong><br>How many are a level above their kind.</td><td>0 to 100 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Courage differs by up to</strong><br>Up or down from what is usual for the kind.</td><td>0 to 100 (courage)</td><td>New floors</td></tr>
+<tr><td><strong>Health for a level more</strong><br>For creatures met deeper than they need to be.</td><td>0 to 300 (%)</td><td>New floors</td></tr>
+<tr><td><strong>Damage for a level more</strong></td><td>0 to 300 (%)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>Composition</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Each one: how often</strong><br>Multiplies how often groups led by this race turn up. 0 means never, except as a guard of a treasure.</td><td>0 to 10000 (%)</td><td>New floors</td></tr>
+</tbody>
+</table>
+<h3>Who lives where, each race</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Each group: how often</strong><br>Against the parts of all others that are possible on a floor. 0 means never.</td><td>0 to 1000 (parts)</td><td>New floors</td></tr>
+<tr><td><strong>Each group: from floor</strong></td><td>1 to 10 (floor)</td><td>New floors</td></tr>
+<tr><td><strong>Each group: down to floor</strong></td><td>1 to 10 (floor)</td><td>New floors</td></tr>
+<tr><td><strong>Each group: each creature</strong><br>Fewest and most in one group.</td><td>0 to 60, lowest and highest (creatures)</td><td>New floors</td></tr>
+<tr><td><strong>Guard of the treasure on floor each one: each creature</strong><br>Fewest and most who guard it together.</td><td>0 to 30, lowest and highest (creatures)</td><td>New floors</td></tr>
+</tbody>
+</table>
+<h3>Factions, each faction</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Regards as enemies</strong><br>Whom this people fights on sight. Take “hero” away, and it does not attack the hero for being there. With the minds of Beta 0.3 this is all there is. With individuals it decides where regard begins.</td><td>any peoples</td><td>Next decision</td></tr>
+<tr><td><strong>Lives with</strong><br>Which people this race belongs to. Its nature and its traits stay its own.</td><td>one of a list</td><td>New floors<br>Individuals</td></tr>
+</tbody>
+</table>
+<h3>Regard and ground</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Regard between enemies</strong><br>Drawn once for each two peoples of whom one names the other an enemy.</td><td>−100 to 100, lowest and highest (regard)</td><td>New floors<br>Individuals</td></tr>
+<tr><td><strong>Regard between all others</strong><br>The same for peoples who are not enemies.</td><td>−100 to 100, lowest and highest (regard)</td><td>New floors<br>Individuals</td></tr>
+<tr><td><strong>Regard for the hero, as an enemy</strong><br>For peoples who name the hero an enemy.</td><td>−100 to 100, lowest and highest (regard)</td><td>New floors<br>Individuals</td></tr>
+<tr><td><strong>Regard for the hero, otherwise</strong><br>For all others.</td><td>−100 to 100, lowest and highest (regard)</td><td>New floors<br>Individuals</td></tr>
+<tr><td><strong>They strike below</strong><br>Whoever is regarded lower than this is attacked on sight.</td><td>−100 to 50 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>They are friendly from</strong><br>From this on the hero is welcome.</td><td>0 to 100 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>A trespasser is regarded lower by</strong><br>For somebody of middling territoriality. More for those who care more for their ground.</td><td>0 to 100 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>A people holds ground from</strong><br>Smaller peoples live on a floor without rooms of their own.</td><td>1 to 200 (members)</td><td>New floors<br>Individuals</td></tr>
+<tr><td><strong>Empty rooms that belong to somebody</strong><br>They go to whoever sits nearest. The rest is nobody’s.</td><td>0 to 100 (%)</td><td>New floors<br>Individuals</td></tr>
+</tbody>
+</table>
+<h3>Groups and territory</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Goes on patrol</strong><br>How often a group that has been at its post long enough walks its people’s ground.</td><td>0 to 100 (%)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Goes for new ground</strong><br>How often it sets out for a room that is nobody’s or a rival’s, if one looks weak enough. 0 keeps everybody within their borders.</td><td>0 to 100 (%)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Stays with what it does for</strong><br>Between two decisions of a group. Longer means calmer.</td><td>1 to 5000 (turns)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Keeps away after a defeat for</strong></td><td>0 to 20000 (turns)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Goes home below</strong><br>The mean health at which a group withdraws to its seat.</td><td>0 to 100 (% health)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Is rested from</strong><br>The mean health at which it goes out again.</td><td>0 to 100 (% health)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>What was seen is believed for</strong><br>How long a people counts on a sighting.</td><td>1 to 20000 (turns)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Harm makes bad blood</strong><br>How much of the harm done lowers regard, at each count.</td><td>0 to 500 (%)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Bad blood grows by at most</strong><br>At each count.</td><td>0 to 50 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Bad blood cools by</strong><br>At each count without harm.</td><td>0 to 30 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Groups think every</strong></td><td>1 to 1000 (turns)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Peoples think every</strong><br>This is one count.</td><td>1 to 5000 (turns)</td><td>Next decision<br>Individuals</td></tr>
+</tbody>
+</table>
+<h3>Regard for the hero</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>The hero hurt one of them</strong></td><td>−100 to 50 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>The hero killed one of them</strong></td><td>−100 to 50 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>The hero killed an enemy of theirs</strong></td><td>−50 to 100 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>In self-defense it counts</strong></td><td>0 to 100 (%)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>They bear a trespasser for</strong><br>Before regard falls because of it.</td><td>0 to 5000 (turns)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Patience comes back by</strong><br>At each thought of the groups.</td><td>0 to 20 (turns)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Regard changes by at most</strong><br>At each count.</td><td>0 to 100 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Regard returns by</strong><br>Towards what is usual, at each count without news.</td><td>0 to 20 (regard)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Asks before striking the harmless</strong><br>1: walking into somebody who does not attack asks first. 0: it strikes, as in the game.</td><td>yes or no</td><td>Next decision<br>Individuals</td></tr>
+</tbody>
+</table>
+<h2 id="behavior">Behavior</h2>
+<p>How creatures make up their minds.</p>
+<h3>Minds</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Minds of the inhabitants</strong><br>”As in Beta 0.3”: the accepted game, exactly. “Individuals”: traits, regard, ground and one assessment a turn, from the Living World experiment, in the same full game.</td><td>one of a list</td><td>New adventure</td></tr>
+</tbody>
+</table>
+<h3>Awareness and courage</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Courage needed to fight</strong><br>Whoever feels less than this turns and runs.</td><td>−100 to 300 (courage)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>More courage to turn back</strong><br>On top of the above, for whoever is running.</td><td>0 to 300 (courage)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Each friend near by gives</strong><br>Up to four count.</td><td>0 to 300 (courage)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Friends count within</strong><br>For both kinds of minds.</td><td>0 to 40 (squares)</td><td>Next decision</td></tr>
+<tr><td><strong>All health lost costs</strong><br>In proportion to the wounds.</td><td>0 to 1000 (courage)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Each level of the foe above costs</strong></td><td>0 to 300 (courage)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>A badly hurt foe gives</strong></td><td>0 to 300 (courage)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Commits to a fight for</strong><br>It does not change its mind before. For both kinds of minds.</td><td>0 to 300 (turns)</td><td>Next decision</td></tr>
+<tr><td><strong>Commits to flight for</strong><br>For both kinds of minds.</td><td>0 to 300 (turns)</td><td>Next decision</td></tr>
+<tr><td><strong>Searches for</strong><br>Before it gives up.</td><td>0 to 1000 (turns)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Strays from home by</strong><br>Around its home, or its post. For both kinds of minds.</td><td>0 to 100 (squares)</td><td>Next decision</td></tr>
+<tr><td><strong>Wounds begin to close after</strong><br>For both kinds of minds.</td><td>0 to 1000 (calm turns)</td><td>Next decision</td></tr>
+<tr><td><strong>Sees enemies of other peoples within</strong><br>How near enemies must come before they fight each other.</td><td>0 to 40 (squares)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Rouses its kind within</strong><br>When it notices a foe. For both kinds of minds.</td><td>0 to 60 (squares)</td><td>Next decision</td></tr>
+<tr><td><strong>A howl is heard within</strong></td><td>0 to 200 (squares)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Follows over the stairs from within</strong><br>For both kinds of minds.</td><td>0 to 100 (squares)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>How individuals weigh</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Stays with what it does</strong><br>The head start of what somebody does already. 0 makes them waver.</td><td>0 to 300 (weight)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Attends to the nearest</strong><br>Of its own people, and as many of all others. More is slower.</td><td>1 to 400 (creatures)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Readiness to run</strong></td><td>−300 to 500 (weight)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>All health lost costs</strong></td><td>0 to 1000 (courage)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Each square to a foe deters by</strong></td><td>0 to 200 (weight)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Readiness to bar the way and wait</strong></td><td>−300 to 500 (weight)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Its own ground gives</strong><br>For somebody of middling territoriality.</td><td>−100 to 300 (courage)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Lets go beyond</strong><br>How far from its post it follows whoever runs.</td><td>0 to 300 (squares)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Fear that stays each turn</strong></td><td>0 to 100 (%)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>One of its own falls</strong><br>Seen, not only heard of.</td><td>−100 to 300 (fear)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>A foe falls</strong></td><td>−100 to 300 (courage)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>One of its own runs</strong></td><td>−100 to 300 (fear)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>A foe runs</strong></td><td>−100 to 300 (courage)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>One of its own turns back</strong></td><td>−100 to 300 (courage)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Wounds close by, each calm turn</strong><br>Of full health.</td><td>0 to 1000 (thousandths)</td><td>Next decision<br>Individuals</td></tr>
+<tr><td><strong>Blows between inhabitants count</strong><br>100 is the rule of the game. The Living World experiment used 48.</td><td>1 to 1000 (%)</td><td>At once<br>Individuals</td></tr>
+</tbody>
+</table>
+<h2 id="bestiary">Bestiary</h2>
+<p>Races and their innate traits, and every single kind of creature.</p>
+<h3>each race</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Aggression</strong><br>Seeks a fight rather than avoids one.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Courage</strong><br>Stands its ground. Empty means: each kind has its own, as in the game.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Intelligence</strong><br>Holds back, waits and gathers where that is wiser.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Loyalty</strong><br>Goes to help, and fights whom its own fight.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Cohesion</strong><br>Takes heart from its group, and gathers with it.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Territoriality</strong><br>Cares who stands on its ground, and is braver there.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Predatory inclination</strong><br>Above 60 it goes on after whoever runs.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Caution</strong><br>Runs sooner.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+</tbody>
+</table>
+<h3>each race, each creature</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Health</strong><br>Before depth and level are added.</td><td>1 to 10000 (health)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Damage of a blow</strong><br>Written as 2d4+1: two dice of four sides, and one.</td><td>dice, such as 2d4+1</td><td>At once</td></tr>
+<tr><td><strong>Accuracy</strong><br>The chance to hit in percent, less the evasion of the other.</td><td>1 to 300</td><td>At once</td></tr>
+<tr><td><strong>Evasion</strong></td><td>0 to 100</td><td>At once</td></tr>
+<tr><td><strong>Armor</strong></td><td>0 to 300</td><td>At once</td></tr>
+<tr><td><strong>Speed</strong><br>10 is one action a turn, 20 is two. The hero has 10.</td><td>1 to 40</td><td>At once</td></tr>
+<tr><td><strong>Sees and hears within</strong></td><td>1 to 40 (squares)</td><td>Next decision</td></tr>
+<tr><td><strong>Courage</strong><br>What is usual for its kind. 1,000 fears nothing.</td><td>0 to 1000 (courage)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Level</strong><br>Against the level of the hero it decides the experience, and how daunting it is.</td><td>1 to 30 (level)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Experience</strong><br>For whoever kills it, before levels are compared.</td><td>0 to 10000 (points)</td><td>At once</td></tr>
+<tr><td><strong>Notices the hero</strong><br>The chance each turn while the hero is in its sight.</td><td>1 to 100 (%)</td><td>Next decision<br>Beta 0.3</td></tr>
+<tr><td><strong>Asleep at first</strong></td><td>0 to 100 (%)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Plans</strong><br>0 has no mind, 1 is an animal, 2 plans with others, 3 plans for others.</td><td>0 to 3</td><td>Next decision</td></tr>
+<tr><td><strong>Sees in the dark</strong></td><td>yes or no</td><td>Next decision</td></tr>
+<tr><td><strong>Shoots or casts within</strong><br>For those who can.</td><td>1 to 12 (squares)</td><td>Next decision</td></tr>
+<tr><td><strong>Carries a torch</strong></td><td>0 to 100 (%)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Carries gold</strong></td><td>0 to 10000, lowest and highest (gold)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Carries an object</strong></td><td>0 to 100 (%)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Objects of a hoard</strong></td><td>0 to 10 (objects)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Cannot be held again for</strong><br>After it was slowed, stunned or held.</td><td>0 to 40 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Stands up to the holy</strong><br>Only for those who fear nothing else.</td><td>0 to 1000 (courage)</td><td>Next decision</td></tr>
+<tr><td><strong>Keeps to the dark for</strong></td><td>0 to 40 (turns)</td><td>Next decision</td></tr>
+<tr><td><strong>Resists blows</strong><br>Below 0 it is weak to it. 100 is immunity.</td><td>−300 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Resists fire</strong><br>Below 0 it is weak to it. 100 is immunity.</td><td>−300 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Resists frost</strong><br>Below 0 it is weak to it. 100 is immunity.</td><td>−300 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Resists the arcane</strong><br>Below 0 it is weak to it. 100 is immunity.</td><td>−300 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Resists the holy</strong><br>Below 0 it is weak to it. 100 is immunity.</td><td>−300 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Resists poison</strong><br>Below 0 it is weak to it. 100 is immunity.</td><td>−300 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Each skill: again after</strong></td><td>0 to 1000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Each skill: damage</strong></td><td>dice, such as 2d4+1</td><td>At once</td></tr>
+<tr><td><strong>Each skill: reaches</strong></td><td>1 to 40 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Each skill: heals</strong></td><td>0 to 5000 (health)</td><td>At once</td></tr>
+<tr><td><strong>Each skill: amount</strong></td><td>0 to 5000</td><td>At once</td></tr>
+<tr><td><strong>Each skill: chance</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Each skill: lasts</strong></td><td>0 to 1000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Each skill: strength</strong></td><td>0 to 1000</td><td>At once</td></tr>
+<tr><td><strong>Each skill: below</strong></td><td>0 to 100 (% health)</td><td>At once</td></tr>
+<tr><td><strong>Each skill: radius</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>each race, each creature, Its own traits</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Aggression</strong><br>Seeks a fight rather than avoids one.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Courage</strong><br>Stands its ground. Empty means: each kind has its own, as in the game.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Intelligence</strong><br>Holds back, waits and gathers where that is wiser.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Loyalty</strong><br>Goes to help, and fights whom its own fight.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Cohesion</strong><br>Takes heart from its group, and gathers with it.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Territoriality</strong><br>Cares who stands on its ground, and is braver there.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Predatory inclination</strong><br>Above 60 it goes on after whoever runs.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+<tr><td><strong>Caution</strong><br>Runs sooner.</td><td>0 to 100, lowest and highest</td><td>New inhabitants<br>Individuals</td></tr>
+</tbody>
+</table>
+<h2 id="combat">Combat</h2>
+<p>Blows, and how hard and long the game is.</p>
+<h3>Balance</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Health of creatures</strong></td><td>1 to 5000 (%)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Damage by creatures</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Plain blows of the hero</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Abilities of the hero</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Lasting harm</strong><br>Poison, fire, bleeding.</td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Combinations</strong><br>What an ability gains from the state its target is in.</td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Healing</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Cost of abilities</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Recovery by resting</strong></td><td>1 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Rage gained</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Resistances of creatures</strong></td><td>0 to 1000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Weaknesses of creatures</strong></td><td>0 to 1000 (%)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>By floor</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Health of creatures on floor 1, 2, 3…</strong></td><td>1 to 5000 (%)</td><td>New inhabitants</td></tr>
+<tr><td><strong>Damage by creatures on floor 1, 2, 3…</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>Blows</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Armor that halves a blow</strong><br>Lower makes armor worth more.</td><td>1 to 5000 (armor)</td><td>At once</td></tr>
+<tr><td><strong>Least chance to hit</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Greatest chance to hit</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Critical chance of a creature</strong><br>Of each blow. A hero’s comes from weapon and attributes.</td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Danger counts as near within</strong><br>For warnings, and when walking stops.</td><td>3 to 40 (squares)</td><td>New adventure</td></tr>
+<tr><td><strong>As close within</strong><br>Must be less than near.</td><td>2 to 39 (squares)</td><td>New adventure</td></tr>
+<tr><td><strong>And is over after</strong></td><td>0 to 20 (squares more)</td><td>New adventure</td></tr>
+</tbody>
+</table>
+<h2 id="hero">Hero</h2>
+<p>You, your class, your abilities, and what can be wrong with you.</p>
+<h3>Body and progress</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Speed</strong><br>10 is one action a turn, like most creatures.</td><td>1 to 40</td><td>At once</td></tr>
+<tr><td><strong>Damage taken from creatures</strong><br>On top of the balance of combat.</td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Light of the hero’s torch</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Sees as far as</strong></td><td>2 to 60 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Remembers who left its sight for</strong></td><td>0 to 1000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Highest level</strong><br>Abilities exist up to level 10.</td><td>1 to 10 (level)</td><td>At once</td></tr>
+<tr><td><strong>Points for each level</strong></td><td>0 to 100 (points)</td><td>At once</td></tr>
+<tr><td><strong>Experience for the second level</strong></td><td>1 to 100000 (points)</td><td>At once</td></tr>
+<tr><td><strong>More for each level after</strong></td><td>0 to 100000 (points)</td><td>At once</td></tr>
+<tr><td><strong>A point of health every</strong><br>While not resting.</td><td>1 to 1000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>A point of mana every</strong><br>While not resting.</td><td>1 to 1000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Full health by resting in</strong></td><td>1 to 5000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Full mana by resting in</strong></td><td>1 to 5000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Rage for a hit</strong></td><td>0 to 1000 (rage)</td><td>At once</td></tr>
+<tr><td><strong>Rage for a miss</strong></td><td>0 to 1000 (rage)</td><td>At once</td></tr>
+<tr><td><strong>Rage for being struck</strong><br>Of the health lost.</td><td>0 to 1000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Rage fades by</strong></td><td>0 to 1000 (each turn)</td><td>At once</td></tr>
+<tr><td><strong>Rage begins to fade after</strong></td><td>0 to 1000 (calm turns)</td><td>At once</td></tr>
+<tr><td><strong>Pursuers arrive after</strong><br>Fewest and most, when they follow over the stairs.</td><td>1 to 200, lowest and highest (turns)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>Belongings and death</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Places in the pack</strong><br>The page of the pack shows 24.</td><td>1 to 24 (places)</td><td>New adventure</td></tr>
+<tr><td><strong>Potions in one place</strong></td><td>1 to 1000 (potions)</td><td>At once</td></tr>
+<tr><td><strong>The merchant pays</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>The summoner’s fee</strong></td><td>0 to 100000 (gold)</td><td>At once</td></tr>
+<tr><td><strong>And for each level</strong></td><td>0 to 100000 (gold)</td><td>At once</td></tr>
+<tr><td><strong>Health after a return</strong></td><td>1 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Mana after a return</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>Classes, each class</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Health at first</strong></td><td>1 to 5000 (health)</td><td>New adventure</td></tr>
+<tr><td><strong>Health for each level</strong></td><td>0 to 1000 (health)</td><td>At once</td></tr>
+<tr><td><strong>Most rage</strong></td><td>0 to 5000 (rage)</td><td>At once</td></tr>
+<tr><td><strong>Mana at first</strong></td><td>0 to 5000 (mana)</td><td>At once</td></tr>
+<tr><td><strong>Mana for each level</strong></td><td>0 to 1000 (mana)</td><td>At once</td></tr>
+<tr><td><strong>Bare hands</strong></td><td>dice, such as 2d4+1</td><td>At once</td></tr>
+<tr><td><strong>Gold at first</strong></td><td>0 to 100000 (gold)</td><td>New adventure</td></tr>
+<tr><td><strong>Each one, at first</strong></td><td>1 to 200</td><td>New adventure</td></tr>
+<tr><td><strong>Each one, for each level</strong></td><td>0 to 50</td><td>At once</td></tr>
+<tr><td><strong>Each ability is learned at level</strong></td><td>1 to 10 (level)</td><td>New adventure</td></tr>
+</tbody>
+</table>
+<h3>Abilities, each class, each ability</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Costs</strong></td><td>0 to 1000 (mana or rage)</td><td>At once</td></tr>
+<tr><td><strong>Again after</strong></td><td>0 to 5000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Strength</strong></td><td>0 to 5000 (% of a blow)</td><td>At once</td></tr>
+<tr><td><strong>Reaches</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>From a distance of</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Its effect lasts</strong></td><td>0 to 1000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Strength of its effect</strong></td><td>0 to 1000</td><td>At once</td></tr>
+<tr><td><strong>Damage</strong><br>Before spell power.</td><td>dice, such as 2d4+1</td><td>At once</td></tr>
+<tr><td><strong>Spell power counts</strong></td><td>0 to 2000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Grows with each level by</strong></td><td>0 to 1000 (tenths)</td><td>At once</td></tr>
+<tr><td><strong>Radius</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Heals</strong></td><td>0 to 5000</td><td>At once</td></tr>
+<tr><td><strong>Absorbs</strong></td><td>0 to 5000</td><td>At once</td></tr>
+<tr><td><strong>Gives rage</strong></td><td>0 to 1000 (rage)</td><td>At once</td></tr>
+<tr><td><strong>Gives back</strong></td><td>0 to 1000</td><td>At once</td></tr>
+<tr><td><strong>Restores</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Below</strong></td><td>0 to 100 (% health)</td><td>At once</td></tr>
+<tr><td><strong>Uses</strong></td><td>1 to 1000 (times)</td><td>At once</td></tr>
+<tr><td><strong>Is heard within</strong></td><td>0 to 200 (squares)</td><td>At once</td></tr>
+<tr><td><strong>More against each state</strong></td><td>0 to 5000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Its second effect lasts</strong></td><td>0 to 1000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Strength of its second effect</strong></td><td>0 to 1000</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>Effects, each effect</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Evasion lost</strong></td><td>−100 to 100</td><td>At once</td></tr>
+<tr><td><strong>Accuracy</strong></td><td>−100 to 100</td><td>At once</td></tr>
+<tr><td><strong>Adds up to</strong></td><td>1 to 100 (times)</td><td>At once</td></tr>
+<tr><td><strong>Armor lost each time</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Deals</strong></td><td>0 to 1000 (% damage)</td><td>At once</td></tr>
+<tr><td><strong>Takes from each one</strong></td><td>0 to 1000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Weaker to each one by</strong></td><td>0 to 1000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Strength of its magic</strong></td><td>0 to 1000 (%)</td><td>At once</td></tr>
+<tr><td><strong>Healing that works</strong></td><td>0 to 1000 (%)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h2 id="things">Things</h2>
+<p>What you find, wear, throw, brew and buy.</p>
+<h3>each slot, each item</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Found from level</strong></td><td>1 to 30 (level)</td><td>New floors</td></tr>
+<tr><td><strong>Price</strong></td><td>0 to 100000 (gold)</td><td>At once</td></tr>
+<tr><td><strong>Damage</strong></td><td>dice, such as 2d4+1</td><td>At once</td></tr>
+<tr><td><strong>Critical chance</strong></td><td>0 to 100 (%)</td><td>At once</td></tr>
+<tr><td><strong>Accuracy</strong></td><td>−200 to 200</td><td>At once</td></tr>
+<tr><td><strong>Pierces armor</strong></td><td>0 to 300</td><td>At once</td></tr>
+<tr><td><strong>Spell power</strong></td><td>0 to 2000</td><td>At once</td></tr>
+<tr><td><strong>Sheds light</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Armor</strong></td><td>0 to 1000</td><td>At once</td></tr>
+<tr><td><strong>Evasion</strong></td><td>−100 to 100</td><td>At once</td></tr>
+<tr><td><strong>Mana</strong></td><td>0 to 2000</td><td>At once</td></tr>
+<tr><td><strong>Strength</strong></td><td>0 to 10000</td><td>At once</td></tr>
+<tr><td><strong>Lasts</strong></td><td>0 to 5000 (turns)</td><td>At once</td></tr>
+<tr><td><strong>Reaches</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Radius</strong></td><td>0 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Shoots within</strong></td><td>1 to 20 (squares)</td><td>At once</td></tr>
+<tr><td><strong>Strength of its poison</strong></td><td>0 to 200</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>Special properties</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Each one: strength</strong><br>Fewest and most at the first level.</td><td>0 to 1000, lowest and highest</td><td>New floors</td></tr>
+<tr><td><strong>Each one: grows</strong><br>With the level of the object.</td><td>0 to 200</td><td>New floors</td></tr>
+</tbody>
+</table>
+<h3>Recipes, each recipe</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Makes</strong></td><td>1 to 200 (pieces)</td><td>At once</td></tr>
+<tr><td><strong>From level</strong></td><td>1 to 10 (level)</td><td>At once</td></tr>
+<tr><td><strong>Needs each one</strong></td><td>1 to 200 (pieces)</td><td>At once</td></tr>
+</tbody>
+</table>
+<h3>Vendors, each vendor</h3>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Possible</th><th scope="col">Counts from</th></tr></thead>
+<tbody>
+<tr><td><strong>Finds</strong><br>Only the merchant and the smith have any.</td><td>0 to 24 (objects)</td><td>New adventure</td></tr>
+<tr><td><strong>Each one</strong></td><td>0 to 500 (pieces)</td><td>New adventure</td></tr>
+</tbody>
+</table>
+<h2 id="not">What cannot be changed, and why</h2>
+<dl>
+	<dt>How long a skill of a creature is announced</dt><dd>The files name a number for it, but no rule reads it: it is always one turn.</dd>
+	<dt>Small odds in the tactics of creatures</dt><dd>About fifteen, such as how often a wolf circles or an archer steps back, are fixed in the program.</dd>
+	<dt>Stairs on a floor</dt><dd>Always two each way, because the floors are linked in pairs.</dd>
+	<dt>Mobility as an innate trait</dt><dd>There is no such trait in any version. How far groups move is set for groups: patrol, new ground, how long they stay, how far they stray.</dd>
+	<dt>Temporary cooperation</dt><dd>In the Living World a truce exists only as an answer to its marked dragon. A general rule has not been decided.</dd>
+	<dt>Life on floors where the hero is not</dt><dd>Floors stand still while the hero is away. How they should go on is not decided. The Workbench can let any single floor live before the hero comes.</dd>
+	<dt>Births, arrivals, trade, resources</dt><dd>No such mechanic exists, and none is assumed to be needed.</dd>
+	<dt>Abilities of heroes for creatures</dt><dd>The hero’s abilities belong to the hero alone. Creatures have skills of their own, which are here.</dd>
+	<dt>Width of corridors</dt><dd>Corridors are always one square wide in the generator.</dd>
+	<dt>Names, texts, achievements, epithets, sounds, voices</dt><dd>Not tuning.</dd>
+	<dt>Places on the action bar and the belt</dt><dd>The screen has room for exactly eight and four.</dd>
+</dl>
+<p class="aside">Written for Beta 0.3, by the Workbench itself.</p>
+
+</main>
+<footer>
+	<nav aria-label="All pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="workbench.html">The Workbench</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav>
+	<p>This site sets no cookies, counts nobody and asks for nothing. GitHub, which delivers it, keeps visitors’ network addresses for security. It also counts how often each file is downloaded, but does not tell us by whom.</p>
+	<p>Loot &amp; Lamentations is made for the love of it. AI helped to write the program, to make the artwork and to put the sounds together (Claude and ChatGPT), under human creative direction. The opinions are the human’s own. The pictures of the game are the game. <a href="licenses.html">Licenses</a></p>
+	<p>© 2026 Chris Lozon. <a href="licenses.html">Licenses and credits</a>.</p>
+</footer>
+</body>
+</html>

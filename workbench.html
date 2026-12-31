@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Loot &amp; Lamentations | The Developer Workbench</title>
+<meta name="description" content="A turn-based fantasy roguelike for Windows. Early alpha, actively in development.">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:title" content="Loot &amp; Lamentations">
+<meta property="og:description" content="Come for the treasure. Return for your belongings.">
+<meta property="og:image" content="https://loot-and-lamentations.github.io/assets/img/share.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/alegreya.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="lintel"><a class="home" href="index.html"><img src="assets/img/logo-560.webp" width="560" height="221" alt="Loot &amp; Lamentations: to the entrance"></a><nav aria-label="Pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="workbench.html" aria-current="page">The Workbench</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav></header>
+<main id="main">
+<h1>The Developer Workbench</h1>
+<p class="lead">Somebody decided how brave a goblin is, how wide a room, and how many wolves are too many. Here it is you.</p>
+<p>The Workbench is a second program in the same folder as the game. With it you change what a dungeon is made of, make one, watch what lives there, and go in yourself. You need to know nothing about programming, and you cannot break anything: <strong>nothing you do here changes the game or your heroes.</strong></p>
+<p>If you would rather just play, do. You are missing nothing that you need.</p>
+
+<h2 id="first">Your first experiment, in five minutes</h2>
+<ol class="steps">
+	<li><h3>Open it</h3><p>Double-click <span class="file">Developer Workbench.exe</span>. The first time, it opens on the page <strong>Library</strong>.</p></li>
+	<li><h3>Choose a question</h3><p>Under <strong>To begin with</strong>, choose <strong>Wolves at the door</strong>. Goblins, wolves, and hardly anybody else. Who would you bet on?</p></li>
+	<li><h3>Make the world</h3><p>Press <kbd>F5</kbd>, or <strong>Generate</strong>.</p></li>
+	<li><h3>Watch</h3><p>Choose <strong>Observe</strong>, and <strong>Let time run</strong>. Every round mark is somebody. Click one to see who.</p></li>
+	<li><h3>Go in</h3><p>Press <kbd>F6</kbd>, or <strong>Play</strong>. Now you are down there with a hero, and they can see you. The very first time it may stay dark for up to ten seconds. <kbd>F10</kbd> brings you back.</p></li>
+</ol>
+<p>Were you right? <strong>Another</strong>, beside the seed, makes a different world from the same rules. Ask again.</p>
+
+<h2 id="adjust">Changing things</h2>
+<p>The page <strong>Adjust</strong>. Choose on the left, change on the right. Drag a slider, or type a number and press <kbd>Enter</kbd>.</p>
+<figure class="plate wide"><a href="assets/img/shot-bench-adjust-1600.webp"><img src="assets/img/shot-bench-adjust-960.webp" srcset="assets/img/shot-bench-adjust-960.webp 960w, assets/img/shot-bench-adjust-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 96vw" width="1600" height="900" alt="The page Adjust, with the innate traits of goblins. Aggression, courage and caution are framed and marked with a diamond, because they are not as in the game." loading="lazy"></a><figcaption>Goblins of legend: braver, bolder, and no longer careful. The small dots are those who live in the present world.</figcaption></figure>
+<dl>
+	<dt>Notches</dt><dd>Above and below a bar, they show where the game has it.</dd>
+	<dt>A full diamond</dt><dd>You have changed this. “was 30 to 75” says what it was. <strong>What I changed</strong>, at the top of the list, shows all of it at once.</dd>
+	<dt>Two handles</dt><dd>The lowest and the highest. For traits: everybody is born somewhere between them, and stays that way.</dd>
+</dl>
+<p>What there is, in short. The <a href="parameters.html">complete list</a> is somewhere else, so that it frightens nobody.</p>
+<dl>
+	<dt>World</dt><dd>Size, rooms, corridors, doors, darkness, chests.</dd>
+	<dt>Population</dt><dd>How many, which races, in what groups, on which floors, and who is whose enemy.</dd>
+	<dt>Behavior</dt><dd>When creatures fight, run, follow and give up.</dd>
+	<dt>Bestiary</dt><dd>The traits of each race. And every single creature: health, speed, armor, what hurts it, what it can do.</dd>
+	<dt>Combat</dt><dd>How hard blows are, and how long fights last.</dd>
+	<dt>Hero</dt><dd>Classes, levels, abilities, and everything that can be wrong with you.</dd>
+	<dt>Things</dt><dd>Weapons, clothes, potions, recipes, shops.</dd>
+</dl>
+
+<h3>Two kinds of inhabitants</h3>
+<p>On the right, under <strong>Inhabitants</strong>, you choose. <strong>Minds of Beta 0.3</strong> are the creatures of the game. <strong>Individuals</strong> are an experiment, and only in the Workbench. Each is born with traits of its own, belongs to a people that holds rooms, remembers who hurt it, and has an opinion of you. The bands of traits under <strong>Bestiary</strong> are theirs.</p>
+
+<h3 id="when">When does it count?</h3>
+<p>Every line says so. And the line at the top of the window tells you when the world you are looking at does not have a change yet.</p>
+<table>
+	<caption class="unseen">From when a change counts</caption>
+	<thead><tr><th scope="col">It says</th><th scope="col">It means</th></tr></thead>
+	<tbody>
+		<tr><td><strong>At once</strong></td><td>From the next turn, in this world</td></tr>
+		<tr><td><strong>Next decision</strong></td><td>As soon as each creature makes up its mind again</td></tr>
+		<tr><td><strong>New inhabitants</strong></td><td>For whoever is born from now on. Nobody who lives is changed. Press <kbd>F5</kbd> to have it for everybody</td></tr>
+		<tr><td><strong>New floors</strong></td><td>For floors nobody has seen. Press <kbd>F5</kbd> to have it on this one</td></tr>
+		<tr><td><strong>New adventure</strong></td><td>From the beginning. Press <kbd>F5</kbd></td></tr>
+	</tbody>
+</table>
+
+<h3 id="reset">Having it all back</h3>
+<p><strong>Reset</strong> puts one line back, <strong>Reset this page</strong> a page, and <strong>Reset everything</strong> everything. <kbd>Ctrl</kbd> with <kbd>Z</kbd> takes back whatever you regret, that included. There is nothing to install again.</p>
+
+<h2 id="worlds">Making worlds</h2>
+<p><strong>Generate</strong> makes a <em>new</em> world, and the one before is gone. On the right you say how it begins: the <strong>seed</strong>, the floor, your hero, and how many turns the place <strong>lives before</strong> you come.</p>
+<p>The seed is a number from which everything is drawn. The same version, the same values and the same seed give the same world, to the last rat. With nobody in it, the same things happen as well. With a hero in it, that depends on what you do.</p>
+
+<h2 id="observe">Watching</h2>
+<figure class="plate wide"><a href="assets/img/shot-bench-observe-1600.webp"><img src="assets/img/shot-bench-observe-960.webp" srcset="assets/img/shot-bench-observe-960.webp 960w, assets/img/shot-bench-observe-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 96vw" width="1600" height="900" alt="The page Observe: a plan of a floor shaded by who holds which rooms, creatures as marks with letters, and at the side one goblin with its traits, feelings and situation." loading="lazy"></a><figcaption>Four wolves and a goblin archer at a door. The one in the white frame is being read about.</figcaption></figure>
+<ul>
+	<li><strong>Let time run,</strong> at the speed you choose, or by 1, 10, 100 or 1,000 turns. <kbd>Space</kbd> starts and stops it. Nobody notices your hero meanwhile.</li>
+	<li><strong>Letters</strong> are kinds of creatures. A white ring: it fights. A broken ring: it runs. Darker: asleep. Shades and lines show whose ground it is.</li>
+	<li><strong>Somebody</strong> shows whom you clicked: what they were born with, what they feel now, and what they are about. <strong>What happened</strong> is a history. <strong>Numbers</strong> counts.</li>
+	<li><strong>Again from the start</strong> plays the same world from turn 0. <strong>Look on in the picture of the game</strong> shows it as you know it, with nothing hidden.</li>
+</ul>
+
+<h2 id="play">Going in yourself</h2>
+<p><kbd>F6</kbd> puts a hero into the world as it stands. It is the whole game: abilities, experience, treasure, stairs, the refuge and death. <kbd>F10</kbd> takes you back to the Workbench, and <kbd>F6</kbd> into the same moment again.</p>
+<p><strong>These are test heroes.</strong> They live as long as their world, never meet your real ones, and are not entered anywhere. If you grow fond of one, <strong>Keep the world as it stands</strong>, in the library, keeps the world and the hero.</p>
+
+<h2 id="compare">Comparing</h2>
+<p>One dungeon proves nothing. The page <strong>Compare</strong> lets two experiments run in many dungeons at once, up to 32 seeds each, and counts.</p>
+<figure class="plate wide"><a href="assets/img/shot-bench-compare-1600.webp"><img src="assets/img/shot-bench-compare-960.webp" srcset="assets/img/shot-bench-compare-960.webp 960w, assets/img/shot-bench-compare-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 96vw" width="1600" height="900" alt="The page Compare: a table of two experiments with averages and ranges, and a chart of how many are alive over 500 turns." loading="lazy"></a><figcaption>Ordinary goblins against those of legend, in eight dungeons each.</figcaption></figure>
+<p>“Ranges overlap” means that some dungeons of one side are like some of the other, so it may have been luck. The Workbench tells you what it counted. Why it happened is for you to find out.</p>
+
+<h2 id="share">Keeping and sharing</h2>
+<ul>
+	<li><strong>Keep it</strong> puts an experiment into your library, under its name. Whatever it replaces is put aside, not lost.</li>
+	<li><strong>Protect</strong> keeps one from being saved over or removed by mistake. You can still open it, play it, and keep a copy to go on from.</li>
+	<li><strong>Export, to share it</strong> opens a folder with two files. Send the one that ends in <span class="file">.json</span>, in whatever way you usually talk.</li>
+	<li><strong>Import what somebody shared</strong> takes such a file in. Dropping it on the window does the same.</li>
+</ul>
+<p>The seed travels with it. So two people can go into the very same dungeon and compare how it ended. If the file comes from another version of the game, you are told what is different, and nothing is quietly replaced.</p>
+<p>If you close the Workbench, it remembers what you were working on. The world itself is gone, unless you kept it.</p>
+
+<h2 id="more">More to try</h2>
+<p>Six experiments are in the library, under <strong>To begin with</strong>. Here are questions without a button. We are not going to tell you what happened when we tried.</p>
+<ul>
+	<li><strong>The same crowd in half the house.</strong> Fewer rooms, as many creatures. What becomes of neighbors who cannot avoid each other? <em>World, Layout of floors</em>, and <em>Population, How many</em>.</li>
+	<li><strong>Homebodies and wanderers.</strong> Open <strong>Good fences</strong> and <strong>Restless</strong>, keep both, and compare them.</li>
+	<li><strong>An uninvited guest.</strong> Ogres on the first floor? Let one of their groups begin earlier than it should, and turn up more often. Who minds most? <em>Population, Who lives where</em>.</li>
+	<li><strong>Strange company.</strong> With individuals, let the goblins live with the wolves. They are still goblins. <em>Population, Factions, Goblins, Lives with</em>.</li>
+	<li><strong>Peace.</strong> Take “hero” from the enemies of a people, with individuals. How long can you keep it that way? <em>Population, Factions</em>.</li>
+	<li><strong>Cowards.</strong> Individuals, all of them careful and none of them brave. Is that dungeon easier for you, or only quieter? <em>Bestiary</em>.</li>
+	<li><strong>A thoroughly bad idea.</strong> It is in the library. How far do you get? Export it, and find out how far somebody else gets.</li>
+</ul>
+<p>Have a guess before you press <kbd>F5</kbd>. It is much more fun to be wrong on purpose.</p>
+
+<h2 id="limits">Good to know</h2>
+<ul>
+	<li><strong>More groups are not always more creatures.</strong> Groups keep their distance from each other. If many found no room, <strong>Observe</strong> says so, and <em>Distance between groups</em> is what to turn.</li>
+	<li><strong>Large and crowded worlds are slow.</strong> You are warned, and allowed to do it anyway.</li>
+	<li>Time passes only on the floor where the hero is. The others wait, as in the game.</li>
+	<li>You can change what exists. You cannot add a new creature, thing or ability.</li>
+	<li>Alliances, births, trade, and much else do not exist. <strong>What cannot be set</strong>, at the end of the list in <strong>Adjust</strong>, says what and why.</li>
+	<li>The Workbench is made for a window of at least 1100 by 640. <kbd>Ctrl</kbd> with <kbd>+</kbd> or <kbd>-</kbd> makes it larger or smaller.</li>
+</ul>
+
+<h2 id="keys">Keys</h2>
+<table>
+	<caption class="unseen">Keys of the Workbench</caption>
+	<thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+	<tbody>
+		<tr><td><kbd>F1</kbd></td><td>Help</td></tr>
+		<tr><td><kbd>F5</kbd></td><td>Generate a new world</td></tr>
+		<tr><td><kbd>F6</kbd> and <kbd>F10</kbd></td><td>Into the world, and back</td></tr>
+		<tr><td><kbd>Space</kbd></td><td>Start and stop time, in Observe</td></tr>
+		<tr><td><kbd>Ctrl</kbd> with <kbd>F</kbd></td><td>Search</td></tr>
+		<tr><td><kbd>Ctrl</kbd> with <kbd>Z</kbd> or <kbd>Y</kbd></td><td>Take back, and do again</td></tr>
+		<tr><td><kbd>Ctrl</kbd> with <kbd>S</kbd></td><td>Keep the experiment</td></tr>
+	</tbody>
+</table>
+<p class="aside">Written for Beta 0.3. <a href="parameters.html">Everything you can change</a></p>
+
+</main>
+<footer>
+	<nav aria-label="All pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="workbench.html" aria-current="page">The Workbench</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav>
+	<p>This site sets no cookies, counts nobody and asks for nothing. GitHub, which delivers it, keeps visitors’ network addresses for security. It also counts how often each file is downloaded, but does not tell us by whom.</p>
+	<p>Loot &amp; Lamentations is made for the love of it. AI helped to write the program, to make the artwork and to put the sounds together (Claude and ChatGPT), under human creative direction. The opinions are the human’s own. The pictures of the game are the game. <a href="licenses.html">Licenses</a></p>
+	<p>© 2026 Chris Lozon. <a href="licenses.html">Licenses and credits</a>.</p>
+</footer>
+</body>
+</html>

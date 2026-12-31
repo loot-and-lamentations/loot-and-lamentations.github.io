@@ -20,45 +20,55 @@
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to the text</a>
-<header class="lintel"><a class="home" href="index.html"><img src="assets/img/logo-560.webp" width="560" height="221" alt="Loot &amp; Lamentations: to the entrance"></a><nav aria-label="Pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav></header>
+<header class="lintel"><a class="home" href="index.html"><img src="assets/img/logo-560.webp" width="560" height="221" alt="Loot &amp; Lamentations: to the entrance"></a><nav aria-label="Pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="workbench.html">The Workbench</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav></header>
 <main id="main">
 <h1>Getting started</h1>
 <p class="lead">Five steps, most of them downwards.</p>
 <ol class="steps">
-	<li><h2>Download</h2><p><a class="plain-button" href="https://github.com/loot-and-lamentations/loot-and-lamentations.github.io/releases/download/beta-0.2/Loot-and-Lamentations-Beta-0.2-Windows-x64.zip" download>Beta 0.2 for Windows, 160 MB</a></p><p><strong>Early alpha, actively in development.</strong> Expect missing pieces, bugs, and changes. “Beta 0.2” is the name of this build. <a href="index.html#alpha">What to expect</a></p><p>You get one ZIP file. It needs about 229 MB once it is unpacked.</p></li>
+	<li><h2>Download</h2><p><a class="plain-button" href="https://github.com/loot-and-lamentations/loot-and-lamentations.github.io/releases/download/beta-0.3/Loot-and-Lamentations-Beta-0.3-Windows-x64.zip" download>Beta 0.3 for Windows, 420 MB</a></p><p><strong>Early alpha, actively in development.</strong> Expect missing pieces, bugs, and changes. “Beta 0.3” is the name of this build. <a href="index.html#alpha">What to expect</a></p><p>You get one ZIP file. It needs about 558 MB once it is unpacked.</p></li>
 	<li><h2>Unpack it</h2><p>Right-click the ZIP file and choose <strong>Extract All</strong>. Put the folder wherever you like. Please do not play from inside the ZIP.</p></li>
-	<li><h2>Start it</h2><p>Open the new folder, <span class="file">Loot and Lamentations Beta 0.2</span>, and double-click <span class="file">Loot and Lamentations.exe</span>. The first start may take a little longer.</p></li>
-	<li><h2>Hear Windows out</h2><p>Windows may show a blue notice: <strong>Windows protected your PC</strong>. It appears because the program is not signed. A signature costs money every year, and this game earns none.</p><p>The notice is a fair question, so answer it properly. Did you download the file from this page? Then check its fingerprint, as described below. If both are right, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p><p>You never have to switch off SmartScreen, your antivirus or anything else. If your antivirus objects to the file, do not argue with it. Leave the game alone, and tell whoever sent you here.</p><p>On some computers with Windows 11, <strong>Smart App Control</strong> turns away every program it does not know, and offers no “Run anyway”. It is only doing its job. Leave it as it is, and tell whoever sent you here.</p></li>
-	<li><h2>Choose a hero</h2><p>Choose <strong>Begin</strong>, then <strong>A new hero</strong>. Give them a name you will not mind losing. Next time, the title offers whoever you played last.</p></li>
+	<li><h2>Start it</h2><p>Open the new folder, <span class="file">Loot and Lamentations Beta 0.3</span>, and double-click <span class="file">Loot and Lamentations.exe</span>. The first start may take a little longer, and the first time you go down, the dungeon may stay black for up to ten seconds. It is only finding its matches.</p><p>Beside it lies <span class="file">Developer Workbench.exe</span>. That is <a href="workbench.html">the other way in</a>, for when you would rather build a dungeon than suffer one. Keep both in the same folder: the Workbench reads everything from the game beside it.</p></li>
+	<li><h2>Hear Windows out</h2><p>Windows may show a blue notice: <strong>Windows protected your PC</strong>. It appears because the programs are not signed. A signature costs money every year, and this game earns none.</p><p>The notice is a fair question, so answer it properly. Did you download the file from this page? Then check its fingerprint, as described below. If both are right, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p><p>You never have to switch off SmartScreen, your antivirus or anything else. If your antivirus objects to the file, do not argue with it. Leave the game alone, and tell whoever sent you here.</p><p>On some computers with Windows 11, <strong>Smart App Control</strong> turns away every program it does not know, and offers no “Run anyway”. It is only doing its job. Leave it as it is, and tell whoever sent you here.</p></li>
+	<li><h2>Choose a hero</h2><p>Choose <strong>Begin</strong>, then <strong>A new hero</strong>. Give them a class, a face, and a name you will not mind losing. Next time, the title offers whoever you played last.</p></li>
 </ol>
 
 <h2 id="fingerprint">The fingerprint</h2>
 <p>Every release has a fingerprint, called SHA-256. If yours is the same, the file is exactly the one we made. Open the folder with the ZIP file, right-click an empty place, choose <strong>Open in Terminal</strong>, and type:</p>
-<pre><code>Get-FileHash "Loot-and-Lamentations-Beta-0.2-Windows-x64.zip"</code></pre>
+<pre><code>Get-FileHash "Loot-and-Lamentations-Beta-0.3-Windows-x64.zip"</code></pre>
 <p>It should say, in large or small letters:</p>
-<pre class="hash"><code>c2a4ffabc02b586eb1ef1a647a29851a4c2b164bce78967e3943af73b07410a9</code></pre>
+<pre class="hash"><code>d8d90cd5f431bd20b105b5c6ff8a6bc5b877bd332c0bfea4e085c0bbca38183f</code></pre>
 
 <h2>What you need</h2>
 <ul>
 	<li>Windows 10 or 11, 64-bit.</li>
 	<li>Graphics that support Vulkan or Direct3D 12. Most computers from the last eight years or so do.</li>
-	<li>About 229 MB of disk space.</li>
+	<li>About 558 MB of disk space, and the size of the ZIP file on top until you delete it.</li>
 	<li>No internet, once you have the file. No account, ever.</li>
 </ul>
 <p>It has been tried on very few computers so far. If it runs slowly, press Escape in the game, choose <strong>Settings</strong>, and set <strong>Shadows</strong> to simple.</p>
+
+<h2 id="upgrade">Coming from an earlier version</h2>
+<ol>
+	<li>Close the game. If your heroes matter to you, <a href="#heroes">copy their folder</a> first.</li>
+	<li>Delete the old game folder, and unpack the new one. Nothing of yours is in the old folder.</li>
+	<li>Start the game. Your heroes are where they were.</li>
+</ol>
+<p>Heroes from Beta 0.1 and Beta 0.2 go on where they stood, and find more stairs below. Before the new version writes anything, it puts a copy of each beside it, as it was. <strong>There is no way back:</strong> once a hero has gone on in Beta 0.3, an older version can no longer open it.</p>
 
 <h2 id="heroes">Where your heroes live</h2>
 <p>The game saves after every turn. To stop, just leave. Your heroes and settings are kept apart from the program, in your own Windows folder. Type this into the address bar of the File Explorer to see it:</p>
 <pre><code>%APPDATA%\Roguelike Family Beta</code></pre>
 <ul>
 	<li><strong>To keep a copy,</strong> copy that folder.</li>
-	<li><strong>To move to a newer version,</strong> delete the old game folder and unpack the new one. Your heroes stay where they are. While the game is in early alpha, a later version may not be able to read them, so copy that folder first.</li>
-	<li><strong>To be rid of it all,</strong> delete the game folder and that folder. Nothing else is left behind.</li>
+	<li><strong>To move to a newer version,</strong> see <a href="#upgrade">above</a>. While the game is in early alpha, a later version may not be able to read today’s heroes, so copy that folder first.</li>
+	<li><strong>To be rid of it all,</strong> delete the game folder, that folder, and the one below. Nothing else is left behind.</li>
 </ul>
+<p>Heroes from the Workbench are test heroes, and never appear among these. Whatever you keep in the Workbench has a folder of its own:</p>
+<pre><code>%APPDATA%\Loot and Lamentations Workbench</code></pre>
 
 </main>
 <footer>
-	<nav aria-label="All pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav>
+	<nav aria-label="All pages"><ul><li><a href="index.html">The entrance</a></li><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="handbook.html">Handbook</a></li><li><a href="workbench.html">The Workbench</a></li><li><a href="releases.html">Releases</a></li><li><a href="feedback.html">Lamentations</a></li></ul></nav>
 	<p>This site sets no cookies, counts nobody and asks for nothing. GitHub, which delivers it, keeps visitors’ network addresses for security. It also counts how often each file is downloaded, but does not tell us by whom.</p>
 	<p>Loot &amp; Lamentations is made for the love of it. AI helped to write the program, to make the artwork and to put the sounds together (Claude and ChatGPT), under human creative direction. The opinions are the human’s own. The pictures of the game are the game. <a href="licenses.html">Licenses</a></p>
 	<p>© 2026 Chris Lozon. <a href="licenses.html">Licenses and credits</a>.</p>
